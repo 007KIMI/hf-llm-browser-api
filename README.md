@@ -6,7 +6,7 @@ Next.js gateway deployed on Vercel. Provides a web chat, a settings dashboard, d
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Web chat using the direct inference endpoint |
+| `/` | Web chat using the configured browser-chat endpoint |
 | `/settings` | Settings form; password is required to access its API |
 | `POST /api/browser-chat` | Send a prompt to the configured website |
 | `POST /api/chat` | Call an inference provider directly |
