@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
+import { readSettings } from '../../../lib/settings';
 export async function POST(request) {
   try {
     if (process.env.API_KEY && request.headers.get('authorization') !== `Bearer ${process.env.API_KEY}`) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    const { siteUrl, prompt, inputSelector, submitSelector, responseSelector } = await request.json();
+    const { siteUrl, prompt, inputSelector, submitSelector, responseSelector } = { ...await readSettings(), ...await request.json() };
     if (!siteUrl || !prompt) return NextResponse.json({ error: 'siteUrl and prompt are required' }, { status: 400 });
     if (!/^https:\/\//i.test(siteUrl)) return NextResponse.json({ error: 'siteUrl must use HTTPS' }, { status: 400 });
     if (!process.env.BROWSERLESS_TOKEN) return NextResponse.json({ error: 'BROWSERLESS_TOKEN is not configured' }, { status: 500 });
