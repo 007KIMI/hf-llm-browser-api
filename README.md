@@ -21,3 +21,17 @@ curl -X POST https://YOUR-APP.vercel.app/api/chat \
 ```
 
 Set `LLM_PROVIDER`, `LLM_TOKEN`, `LLM_MODEL`, and `API_KEY` in Vercel Project Settings → Environment Variables. Use `LLM_PROVIDER=huggingface` for Hugging Face, or `LLM_PROVIDER=openai-compatible` plus `LLM_BASE_URL` for OpenAI, Together, Groq, OpenRouter, or another compatible API. `ALLOWED_ORIGIN` can restrict which browser app calls the API. The provider token stays server-side, so your app only needs the API URL and `API_KEY`.
+
+## Browser-based LLM websites
+
+Set `BROWSERLESS_TOKEN` in Vercel, then call `/api/browser-chat` with a different `siteUrl` whenever you want to switch websites. Custom sites can provide CSS selectors for the input, send button, and response element. Browserless runs the cloud Chromium session; Vercel remains the API layer.
+
+```json
+{
+  "siteUrl": "https://your-llm-site.example/chat",
+  "prompt": "Explain APIs simply",
+  "inputSelector": "textarea",
+  "submitSelector": "button[type=submit]",
+  "responseSelector": ".assistant-message"
+}
+```
