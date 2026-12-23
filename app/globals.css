@@ -8,4 +8,5 @@ h1 { margin: 10px 0; font-size: clamp(36px, 8vw, 64px); letter-spacing: -.05em; 
 textarea { width: 100%; resize: vertical; margin-top: 22px; padding: 16px; border: 1px solid #41434d; border-radius: 12px; background: #0f1013; color: inherit; font: inherit; }
 button { margin-top: 12px; border: 0; border-radius: 10px; padding: 12px 18px; background: #a7a0ff; color: #14131d; font-weight: 700; cursor: pointer; }
 button:disabled { opacity: .6; cursor: wait; }
+.card label { display:block; margin-top:14px; color:#b8bac5; font-size:13px; }.card input { display:block; width:100%; margin-top:6px; padding:12px; border:1px solid #41434d; border-radius:9px; background:#0f1013; color:inherit; font:inherit; }
 .answer { white-space: pre-wrap; margin-top: 24px; padding: 18px; border-radius: 12px; background: #0f1013; color: #d9d9e2; font: inherit; line-height: 1.55; }

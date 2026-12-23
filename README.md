@@ -26,6 +26,8 @@ Set `LLM_PROVIDER`, `LLM_TOKEN`, `LLM_MODEL`, and `API_KEY` in Vercel Project Se
 
 Set `BROWSERLESS_TOKEN` in Vercel, then call `/api/browser-chat` with a different `siteUrl` whenever you want to switch websites. Custom sites can provide CSS selectors for the input, send button, and response element. Browserless runs the cloud Chromium session; Vercel remains the API layer.
 
+Open `/settings` to manage these values. Settings are stored in free-tier Upstash Redis. Add `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, and `SETTINGS_PASSWORD` in Vercel. The initial suggested password is `admin123`; change it before making the site public.
+
 ```json
 {
   "siteUrl": "https://your-llm-site.example/chat",
