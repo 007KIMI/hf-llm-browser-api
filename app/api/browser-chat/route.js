@@ -9,8 +9,12 @@ export async function POST(request) {
     if (!process.env.BROWSERLESS_TOKEN) return NextResponse.json({ error: 'BROWSERLESS_TOKEN is not configured' }, { status: 500 });
     const code = `export default async ({ page, context }) => { await page.goto(context.siteUrl, { waitUntil: 'domcontentloaded', timeout: 45000 }); await page.waitForSelector(context.inputSelector, { timeout: 20000 }); await page.click(context.inputSelector); await page.type(context.inputSelector, context.prompt, { delay: 5 }); await page.click(context.submitSelector); await page.waitForFunction((s) => { const e = document.querySelector(s); return e && e.innerText.trim(); }, { timeout: 60000 }, context.responseSelector); return { text: await page.$eval(context.responseSelector, e => e.innerText.trim()), url: page.url() }; };`;
     const upstream = await fetch(`${process.env.BROWSERLESS_URL || 'https://production-sfo.browserless.io'}/chromium/function?token=${encodeURIComponent(process.env.BROWSERLESS_TOKEN)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, context: { siteUrl, prompt, inputSelector: inputSelector || 'textarea, input[type="text"]', submitSelector: submitSelector || 'button[type="submit"], button[aria-label*="send" i]', responseSelector: responseSelector || '[data-message-author-role="assistant"], .message.assistant, .prose' } }) });
-    const data = await upstream.json();
-    if (!upstream.ok) return NextResponse.json({ error: data.error || 'Browserless request failed' }, { status: upstream.status });
+    const raw = await upstream.text();
+    let data;
+    try { data = JSON.parse(raw); } catch {
+      return NextResponse.json({ error: upstream.status === 401 || upstream.status === 403 ? 'Browserless rejected its API token. Check the token and deployment region.' : 'Browserless returned a non-JSON response.', upstreamStatus: upstream.status }, { status: 502 });
+    }
+    if (!upstream.ok) return NextResponse.json({ error: data.error || 'Browserless request failed', upstreamStatus: upstream.status }, { status: 502 });
     return NextResponse.json(data);
   } catch (error) { return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 }); }
 }
